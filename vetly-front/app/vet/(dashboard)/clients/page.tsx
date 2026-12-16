@@ -1,6 +1,7 @@
 'use client';
 
 
+import ClientImport from '@/components/vet/ClientImport';
 import CreateAppointmentDialog from '@/components/vet/CreateAppointmentDialog';
 import ClinicDrawer from '@/components/vet/ClinicDrawer';
 import { ClinicButton, ClinicInput, ClinicPanel, ClinicSelect, ClinicTextarea, ClinicTable, ClinicTableHead, ClinicTableCell } from '@/components/vet/ClinicUI';
@@ -800,7 +801,16 @@ export default function VetClientsPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-ink-900">Κηδεμόνες</h1>
           <p className="mt-1.5 text-sm text-ink-500">Στοιχεία επικοινωνίας, κατοικίδια και ιστορικό φροντίδας κάθε κηδεμόνα.</p>
         </div>
-        <ClinicButton variant="primary" onClick={() => { setSelectedClientId(null); setShowAddClient(true); }}>Προσθήκη Κηδεμόνα</ClinicButton>
+        <div className="flex flex-wrap gap-2">
+          <ClientImport onImported={() => {
+            if (timer) clearTimeout(timer);
+            setSearchTerm('');
+            setDebouncedSearch('');
+            setPage(1);
+            if (!debouncedSearch && page === 1) void refetch();
+          }} />
+          <ClinicButton variant="primary" onClick={() => { setSelectedClientId(null); setShowAddClient(true); }}>Προσθήκη Κηδεμόνα</ClinicButton>
+        </div>
       </header>
 
       <div className={`grid items-start gap-4 ${panelOpen ? 'xl:grid-cols-[minmax(0,1fr)_400px]' : ''}`}><div className="min-w-0 space-y-4">

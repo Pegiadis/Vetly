@@ -18,6 +18,7 @@ from app.core.config import settings
 from app.core.email_templates import vet_account_invite_email
 from app.core.security import create_vet_activation_token
 from app.db.base import Admin, Appointment, DemoRequest, Pet, PetOwner, Vet, VetClient
+from app.services.demo_requests import due_conditions
 from app.schemas.admin import (
     AdminOverview, AdminOwnerItem, AdminVetCreate, AdminVetItem, AppointmentCounts, DemoCounts, OwnerCounts,
     VetCounts, WeekRow,
@@ -105,6 +106,7 @@ class AdminPanelService:
         count = lambda stmt: self.db.scalar(stmt) or 0  # noqa: E731
         vets = VetCounts(**{key: count(select(func.count(Vet.id)).where(cond)) for key, cond in VET_STATUS_FILTERS.items()})
         demos = DemoCounts(
+            due=count(select(func.count(DemoRequest.id)).where(*due_conditions())),
             new=count(select(func.count(DemoRequest.id)).where(DemoRequest.status == "new")),
             total=count(select(func.count(DemoRequest.id))),
         )

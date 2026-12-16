@@ -39,6 +39,9 @@ export default function AdminOverviewPage() {
     {error ? <ClinicPanel className="space-y-3 p-5"><p role="alert" className="text-sm text-red-700">{error}</p><ClinicButton onClick={() => { void load(); }}>Δοκιμή ξανά</ClinicButton></ClinicPanel>
       : !data ? <ClinicPanel><ClinicLoading /></ClinicPanel>
       : <>
+        {data.demo_requests.due > 0 && <Link href="/admin/demo-requests?status=due" className="mb-4 flex justify-between rounded-xl bg-clinic-100 px-4 py-3 text-sm font-medium text-clinic-800">
+          <span>Σημερινές συναντήσεις και εκκρεμείς επικοινωνίες · {data.demo_requests.due}</span><span aria-hidden>→</span>
+        </Link>}
         {data.demo_requests.new > 0 && <Link href="/admin/demo-requests?status=new" className="mb-5 flex items-center justify-between gap-3 rounded-xl bg-[#ffe0c7] px-4 py-3 text-sm font-medium text-[#622700] hover:bg-[#ffd4b0]">
           <span>{data.demo_requests.new === 1 ? '1 νέο αίτημα demo' : `${data.demo_requests.new} νέα αιτήματα demo`}</span><span aria-hidden="true">→</span>
         </Link>}

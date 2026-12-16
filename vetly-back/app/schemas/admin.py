@@ -85,6 +85,7 @@ class VetCounts(BaseModel):
 
 
 class DemoCounts(BaseModel):
+    due: int
     new: int
     total: int
 

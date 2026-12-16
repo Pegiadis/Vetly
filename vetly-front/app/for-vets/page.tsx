@@ -30,8 +30,8 @@ const features: { d: string; title: string; text: string }[] = [
 ];
 
 const steps: [string, string][] = [
-  ['Κλείστε demo', 'Συμπληρώστε τη φόρμα και σας καλούμε για μια σύντομη παρουσίαση, στο ιατρείο ή online, ώστε να δείτε αν σας ταιριάζει.'],
-  ['Σας ετοιμάζουμε τον λογαριασμό', 'Δημιουργούμε τον λογαριασμό του ιατρείου σας και σας στέλνουμε email για να ορίσετε κωδικό.'],
+  ['Ζητήστε παρουσίαση', 'Επιλέξτε email ή τηλέφωνο για να κανονίσουμε μια online παρουσίαση 15 λεπτών.'],
+  ['Σας ετοιμάζουμε τον λογαριασμό', 'Αν αποφασίσετε να συμμετάσχετε, δημιουργούμε τον λογαριασμό του ιατρείου σας και σας στέλνουμε email για να ορίσετε κωδικό.'],
   ['Μοιραστείτε τον σύνδεσμό σας', 'Ρυθμίστε ωράριο και υπηρεσίες και στείλτε στους κηδεμόνες σας τον σύνδεσμο του ιατρείου για να ζητούν ραντεβού.'],
 ];
 
@@ -64,19 +64,19 @@ function DayPreview() {
 
 export default function ForVetsPage() {
   return <div className="min-h-screen bg-white text-ink-800">
-    <Navbar />
+    <Navbar clinic />
     <main className="pt-16">
       <section className="bg-ink-50">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pb-20 lg:pt-20">
           <div>
             <p className="text-xs font-semibold text-clinic-700">Για κτηνιάτρους και κτηνιατρεία</p>
             <h1 className="mt-3 text-4xl font-semibold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl">Το ιατρείο σας, <span className="text-clinic-600">οργανωμένο σε ένα μέρος.</span></h1>
-            <p className="mt-4 max-w-lg text-base leading-7 text-ink-600">Ραντεβού, κηδεμόνες, ασθενείς, ιστορικό και υπενθυμίσεις στην ίδια εφαρμογή, χωρίς χαρτιά και σημειώσεις.</p>
+            <p className="mt-4 max-w-lg text-base leading-7 text-ink-600">Ραντεβού, κηδεμόνες, ασθενείς, ιστορικό και υπενθυμίσεις στην ίδια εφαρμογή, από το πρώτο αίτημα μέχρι τον επανέλεγχο.</p>
             <div className="mt-7 flex flex-wrap gap-2">
-              <Link href="#demo" className={primary}>Κλείστε demo</Link>
-              <Link href="/vet/login" className={secondary}>Σύνδεση</Link>
+              <Link href="/demo" className={primary}>Δείτε πώς λειτουργεί</Link>
+              <Link href="#demo" className={secondary}>Ζητήστε παρουσίαση</Link>
             </div>
-            <p className="mt-3 text-xs text-ink-500">Το Vetly βρίσκεται σε πιλοτική λειτουργία.</p>
+            <p className="mt-3 text-xs text-ink-500">Διαδραστικό δείγμα χωρίς εγγραφή · Πιλοτική πρόσβαση με πρόσκληση</p>
           </div>
           <div className="relative">
             <DayPreview />
@@ -110,7 +110,7 @@ export default function ForVetsPage() {
           <div>
             <p className="text-xs font-semibold text-clinic-700">Πιλοτική λειτουργία</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">Χτίζουμε το Vetly μαζί με τα πρώτα ιατρεία</h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-ink-600">Το Vetly είναι νέο και δεν έχει ακόμη καθιερωμένη βάση πελατών. Ορισμένες λειτουργίες μπορεί να αλλάξουν ή να εμπλουτιστούν, και η γνώμη σας επηρεάζει άμεσα το τι θα βελτιώσουμε πρώτο.</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-ink-600">Στην πιλοτική φάση στήνουμε μαζί το ωράριο και τις υπηρεσίες σας. Μας δείχνετε τι χρειάζεστε στην καθημερινή δουλειά και μας βοηθάτε να επιλέξουμε τις επόμενες βελτιώσεις.</p>
           </div>
           <Image src="/images/home/dog.jpg" alt="Χαρούμενος σκύλος σε παραλία" width={1000} height={667} sizes="(min-width: 1024px) 480px, 100vw" className="aspect-[3/2] w-full rounded-2xl object-cover" />
         </div>
@@ -119,15 +119,15 @@ export default function ForVetsPage() {
       <section id="demo" className="scroll-mt-20 border-t border-ink-200 bg-ink-50">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-semibold text-clinic-700">Κλείστε demo</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">Δείτε το Vetly στο δικό σας ιατρείο</h2>
-            <p className="mt-3 text-sm leading-6 text-ink-600">Αφήστε μας τα στοιχεία σας και θα σας καλέσουμε για μια σύντομη παρουσίαση. Μετά το demo ετοιμάζουμε εμείς τον λογαριασμό σας.</p>
+            <p className="text-xs font-semibold text-clinic-700">Ζητήστε παρουσίαση</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">Θέλετε να γνωρίσετε το Vetly;</h2>
+            <p className="mt-3 text-sm leading-6 text-ink-600">Αφήστε τα στοιχεία σας για μια δωρεάν online παρουσίαση 15 λεπτών, χωρίς δέσμευση. Θα επικοινωνήσουμε μαζί σας για να βρούμε ώρα που σας βολεύει. Λογαριασμό ανοίγουμε μόνο αν επιλέξετε να προχωρήσετε.</p>
             <p className="mt-4 text-sm text-ink-600">Έχετε ήδη λογαριασμό; <Link href="/vet/login" className="font-medium text-clinic-700 underline-offset-4 hover:underline">Σύνδεση</Link></p>
           </div>
           <DemoRequestForm />
         </div>
       </section>
     </main>
-    <Footer />
+    <Footer clinic />
   </div>;
 }

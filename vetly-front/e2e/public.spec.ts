@@ -38,14 +38,41 @@ test.describe('for vets', () => {
   test('renders with the demo form and sign-in link and fits the viewport', async ({ page }) => {
     await page.goto('/for-vets');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('main').getByRole('link', { name: 'Κλείστε demo' }).first()).toHaveAttribute('href', '#demo');
+    await expect(page.locator('main').getByRole('link', { name: 'Ζητήστε παρουσίαση' }).first()).toHaveAttribute('href', '#demo');
+    await expect(page.locator('a[href="/register"], a[href="/owner/login"]')).toHaveCount(0);
     await expect(page.getByLabel('Κτηνιατρείο')).toBeVisible();
+    await expect(page.locator('#demo-phone')).not.toHaveAttribute('required', '');
+    await page.locator('#demo-method').selectOption('phone');
+    await expect(page.locator('#demo-phone')).toHaveAttribute('required', '');
+    await expect(page.locator('#demo-city')).not.toHaveAttribute('required', '');
     await expect(page.locator('main').getByRole('link', { name: 'Σύνδεση' }).first()).toHaveAttribute(
       'href',
       '/vet/login',
     );
     expect(await hasNoHorizontalScroll(page)).toBe(true);
   });
+});
+
+test('the simulated visit carries choices through to a real contact link', async ({ page }) => {
+  await page.goto('/for-vets');
+  await page.locator('main a[href="/demo"]').click();
+  await expect(page).toHaveURL(/\/demo$/);
+  await expect(page.locator('a[href="/register"]')).toHaveCount(0);
+  for (const name of ['Έναρξη παρουσίασης', '12:00', 'Αίτημα ραντεβού', 'Έγκριση αιτήματος']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    expect(await hasNoHorizontalScroll(page)).toBe(true);
+  }
+  await expect(page.locator('aside')).toContainText('12:00');
+  await page.getByRole('button', { name: 'Καταχώριση εξέτασης' }).click();
+  await page.locator('#sample-note').fill('Δοκιμή');
+  await page.getByRole('button', { name: 'Ολοκλήρωση εξέτασης' }).click();
+  await expect(page.locator('main')).toContainText('Δοκιμή');
+  await page.getByRole('button', { name: '14 ημέρες' }).click();
+  await page.getByRole('button', { name: 'Αποθήκευση υπενθύμισης' }).click();
+  await expect(page.locator('main')).toContainText('4 Φεβ 2027');
+  await page.locator('aside a').click();
+  await expect(page).toHaveURL(/\/for-vets#demo$/);
+  await expect(page.locator('#demo-email')).toBeVisible();
 });
 
 for (const path of ['/terms', '/privacy']) {

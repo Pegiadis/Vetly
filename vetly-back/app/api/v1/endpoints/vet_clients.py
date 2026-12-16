@@ -3,13 +3,14 @@ Vet client management endpoints
 """
 
 from uuid import UUID
-from fastapi import APIRouter, Depends, Query, Request, status
+from fastapi import APIRouter, Depends, Query, Request, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.core.deps import get_db, get_current_vet
 from app.core.config import settings
 from app.db.base import Vet
 from app.services.vet_client import VetClientService
+from app.services.client_import import ClientImport, ImportPreview, MAX_BYTES
 from app.schemas.vet_client import (
     VetClientCreateRequest,
     VetClientListResponse,
@@ -44,6 +45,18 @@ def create_client(
 ) -> VetClientResponse:
     service = VetClientService(db)
     return service.create_client(current_vet.id, data)
+
+
+@router.post("/import", response_model=ImportPreview)
+def import_clients(
+    file: UploadFile,
+    confirm: str | None = Query(None, pattern="^[a-f0-9]{64}$"),
+    current_vet: Vet = Depends(get_current_vet),
+    db: Session = Depends(get_db),
+) -> ImportPreview:
+    return ClientImport(db).process(
+        current_vet.id, file.filename or "", file.file.read(MAX_BYTES + 1), confirm
+    )
 
 
 @router.get("/{client_id}", response_model=VetClientResponse)

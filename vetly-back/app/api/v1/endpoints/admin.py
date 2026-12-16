@@ -71,7 +71,7 @@ def reactivate_vet(vet_id: UUID, admin: Admin = Depends(get_current_admin), db: 
 
 @router.get("/demo-requests", response_model=DemoRequestList)
 def list_demo_requests(
-    status_filter: Literal["new", "contacted", "converted", "closed"] | None = Query(None, alias="status"),
+    status_filter: Literal["new", "contacted", "converted", "closed", "due"] | None = Query(None, alias="status"),
     q: str | None = Query(None, max_length=100),
     page: int = Query(1, ge=1),
     admin: Admin = Depends(get_current_admin),
@@ -86,7 +86,7 @@ def update_demo_request(
     request_id: UUID, data: DemoRequestUpdate,
     admin: Admin = Depends(get_current_admin), db: Session = Depends(get_db),
 ):
-    return DemoRequestService(db).set_status(request_id, data.status)
+    return DemoRequestService(db).update(request_id, data)
 
 
 @router.get("/owners", response_model=AdminOwnerList)

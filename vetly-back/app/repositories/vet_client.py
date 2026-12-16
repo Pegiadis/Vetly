@@ -79,7 +79,7 @@ class VetClientRepository:
 
     def create(self, vet_id: UUID, name: str, email: str | None = None,
                phone: str | None = None, address: str | None = None,
-               notes: str | None = None) -> VetClient:
+               notes: str | None = None, *, commit: bool = True) -> VetClient:
         owner = PetOwner(name=name, phone=phone, address=address, email=None, password_hash=None)
         self.db.add(owner)
         self.db.flush()
@@ -95,8 +95,9 @@ class VetClientRepository:
             pet_owner_id=owner.id,
         )
         self.db.add(client)
-        self.db.commit()
-        self.db.refresh(client)
+        if commit:
+            self.db.commit()
+            self.db.refresh(client)
         return client
 
     def get_by_vet(self, vet_id: UUID, search: str | None = None,

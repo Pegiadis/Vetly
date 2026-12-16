@@ -47,6 +47,14 @@ export interface AdminPage<T> {
 }
 
 export interface DemoRequest {
+  contact_method: 'email' | 'phone' | null;
+  next_contact: string | null;
+  meeting_at: string | null;
+  pilot_start: string | null;
+  current_software: string | null;
+  internal_notes: string | null;
+  pilot_feedback: string | null;
+  decline_reason: string | null;
   id: string;
   name: string;
   clinic_name: string;
@@ -71,7 +79,7 @@ export interface AdminVetCreate {
 }
 
 export interface AdminOverview {
-  demo_requests: { new: number; total: number };
+  demo_requests: { due: number; new: number; total: number };
   vets: { active: number; invited: number; suspended: number; closed: number };
   owners: { total: number; unverified: number; suspended: number };
   appointments: { last_7_days: number; last_30_days: number; upcoming: number };

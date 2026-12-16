@@ -113,7 +113,7 @@ export default function VetLoginPageContent() {
 
         <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-ink-200 bg-white px-4 py-3">
           <p className="text-sm text-ink-600">Νέο κτηνιατρείο στο Vetly;</p>
-          <Link href="/for-vets#demo" className="inline-flex h-8 shrink-0 items-center rounded-[10px] bg-black/[0.06] px-3 text-[13px] font-medium text-ink-900 hover:bg-black/10">Κλείστε demo</Link>
+          <Link href="/for-vets#demo" className="inline-flex h-8 shrink-0 items-center rounded-[10px] bg-black/[0.06] px-3 text-[13px] font-medium text-ink-900 hover:bg-black/10">Ζητήστε παρουσίαση</Link>
         </div>
 
         <p className="mt-5 text-center text-xs text-ink-500">

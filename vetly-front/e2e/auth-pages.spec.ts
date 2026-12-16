@@ -94,13 +94,13 @@ for (const role of roles) {
 
 test('vet login points new clinics to the demo form', async ({ page }) => {
   await page.goto('/vet/login');
-  await expect(page.getByRole('link', { name: 'Κλείστε demo' })).toHaveAttribute('href', '/for-vets#demo');
+  await expect(page.getByRole('link', { name: 'Ζητήστε παρουσίαση' })).toHaveAttribute('href', '/for-vets#demo');
 });
 
 test('the old vet registration page sends visitors to the demo form', async ({ page }) => {
   await page.goto('/vet/register');
   await expect(page).toHaveURL(/\/for-vets#demo$/);
-  await expect(page.getByRole('button', { name: 'Κλείστε demo' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Ζητήστε παρουσίαση' })).toBeVisible();
 });
 
 test('anonymous visitors to other protected pages are sent to the right login', async ({ page }) => {

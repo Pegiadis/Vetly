@@ -200,3 +200,37 @@ def test_clinic_without_services_is_reachable_by_link_but_not_listed(client, db,
     db.add(ServiceType(vet_id=registered_vet.id, name="Εξέταση", price=Decimal("30"), duration_minutes=30, is_active=True))
     db.commit()
     assert _listed(client, owner_auth_header, registered_vet.name) == (True, True)
+
+
+def test_email_first_and_optional_callback(client, admin_auth_header, sent, team_inbox):
+    minimal = {k: FORM[k] for k in ("name", "clinic_name", "email")}
+    assert client.post(f"{API}/public/demo-requests", json=minimal).status_code == 201
+    assert any(to == team_inbox and "Προτίμηση" in body for to, _, body in sent)
+    item = client.get(f"{API}/admin/demo-requests", headers=admin_auth_header).json()["items"][0]
+    assert item["contact_method"] == "email" and not item["phone"] and not item["city"]
+    callback = dict(minimal, contact_method="phone")
+    assert client.post(f"{API}/public/demo-requests", json=callback).status_code == 422
+    assert client.post(f"{API}/public/demo-requests", json=dict(callback, phone="2310123456")).status_code == 201
+
+
+def test_tracking_is_private_and_reminders_can_be_cleared(client, admin_auth_header, vet_auth_header, sent):
+    public = client.post(f"{API}/public/demo-requests", json=dict(FORM, internal_notes="ignored"))
+    assert "internal_notes" not in public.json()
+    url = f"{API}/admin/demo-requests"
+    item = client.get(url, headers=admin_auth_header).json()["items"][0]
+    assert item["internal_notes"] is None
+    target = f"{url}/{item['id']}"
+    data = dict(next_contact="2020-01-01", meeting_at="2030-01-01T10:00", internal_notes="ιδιωτικό",
+                current_software="Χαρτί", pilot_start="2029-03-01", pilot_feedback="Δείγμα", decline_reason=None)
+    count = len(sent)
+    assert client.patch(target, headers=vet_auth_header, json=data).status_code in (401, 403)
+    result = client.patch(target, headers=admin_auth_header, json=data)
+    assert result.status_code == 200 and result.json()["status"] == "new"
+    assert client.get(url + "?status=due", headers=admin_auth_header).json()["total"] == 1
+    assert client.get(f"{API}/admin/overview", headers=admin_auth_header).json()["demo_requests"]["due"] == 1
+    assert client.patch(target, headers=admin_auth_header, json={"status": "closed"}).status_code == 200
+    assert client.get(url + "?status=due", headers=admin_auth_header).json()["total"] == 0
+    result = client.patch(target, headers=admin_auth_header, json={"next_contact": None, "status": "contacted"})
+    assert result.json()["next_contact"] is None and result.json()["internal_notes"] == "ιδιωτικό"
+    assert client.patch(target, headers=admin_auth_header, json={"vet_id": None}).status_code == 422
+    assert len(sent) == count

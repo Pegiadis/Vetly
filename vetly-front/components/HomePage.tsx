@@ -125,12 +125,13 @@ export default function HomePage() {
           <div>
             <p className="text-xs font-semibold text-clinic-300">Για κτηνιάτρους</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Το ιατρείο σας, σε μία οθόνη</h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/80">Ημερολόγιο, αιτήματα ραντεβού, μητρώο κηδεμόνων και ασθενών, υπενθυμίσεις και ιστορικό εξετάσεων, χωρίς χαρτιά και σημειώσεις.</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/80">Ημερολόγιο, αιτήματα ραντεβού, μητρώο κηδεμόνων και ασθενών, υπενθυμίσεις και ιστορικό εξετάσεων, από το πρώτο αίτημα μέχρι τον επανέλεγχο.</p>
             <ul className="mt-5 space-y-2.5 text-sm">
             {['Η μέρα σας με μια ματιά: επόμενο ραντεβού και εκκρεμότητες', 'Έγκριση ή απόρριψη αιτημάτων με ένα κλικ', 'Αυτόματες υπενθυμίσεις εμβολίων στους κηδεμόνες', 'Βοηθός AI για μηνύματα και σημειώσεις'].map(item => <li key={item} className="flex items-start gap-2.5"><svg className="mt-0.5 h-4 w-4 shrink-0 text-clinic-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6" /></svg><span className="text-white/90">{item}</span></li>)}
           </ul>
             <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/for-vets#demo" className="inline-flex h-10 items-center justify-center rounded-[10px] bg-white px-4 text-sm font-medium text-clinic-800 hover:bg-clinic-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Κλείστε demo</Link>
+              <Link href="/demo" className="inline-flex h-10 items-center justify-center rounded-[10px] bg-white/10 px-4 text-sm font-medium text-white hover:bg-white/15">Δείτε πώς λειτουργεί</Link>
+              <Link href="/for-vets#demo" className="inline-flex h-10 items-center justify-center rounded-[10px] bg-white px-4 text-sm font-medium text-clinic-800 hover:bg-clinic-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Ζητήστε παρουσίαση</Link>
               <Link href="/vet/login" className="inline-flex h-10 items-center justify-center rounded-[10px] bg-white/10 px-4 text-sm font-medium text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Είσοδος κτηνιατρείου</Link>
             </div>
           </div>

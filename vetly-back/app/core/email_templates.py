@@ -330,14 +330,16 @@ def vet_account_invite_email(vet_name: str, activation_url: str, valid_days: int
 @_escaped
 def demo_request_team_email(
     name: str, clinic_name: str, email: str, phone: str, city: str, message: str, admin_url: str,
+    contact_method: str = "email",
 ) -> tuple[str, str]:
     """Return (subject, html) telling the team a clinic asked for a demo."""
     details = _details_box(
         _detail("Όνομα", name),
         _detail("Ιατρείο", clinic_name),
         _detail("Email", email),
-        _detail("Τηλέφωνο", phone),
-        _detail("Πόλη", city),
+        _detail("Προτίμηση", "Τηλέφωνο" if contact_method == "phone" else "Email"),
+        _detail("Τηλέφωνο", phone or "—"),
+        _detail("Πόλη", city or "—"),
     )
     note = quote(message.replace(chr(10), "<br>")) if message else ""
     body = (
@@ -346,7 +348,7 @@ def demo_request_team_email(
         + note
         + button(admin_url, "Άνοιγμα στη διαχείριση")
     )
-    subject = f"Αίτημα demo: {clinic_name} ({city})"
+    subject = f"Αίτημα demo: {clinic_name}" + (f" ({city})" if city else "")
     return subject, _vet_email("Νέο αίτημα demo", body)
 
 
@@ -355,11 +357,11 @@ def demo_request_received_email(name: str) -> tuple[str, str]:
     """Return (subject, html) confirming to the clinic that its request arrived."""
     body = (
         _p(f"Αγαπητέ/ή {name},")
-        + _p("Λάβαμε το αίτημά σας για παρουσίαση του Vetly Pro. "
+        + _p("Λάβαμε το αίτημά σας για online παρουσίαση του Vetly διάρκειας 15 λεπτών. "
              "Θα επικοινωνήσουμε μαζί σας σύντομα για να κλείσουμε μια ώρα που σας βολεύει.")
         + muted("Αν δεν κάνατε εσείς αυτό το αίτημα, αγνοήστε αυτό το email.")
     )
-    subject = "Λάβαμε το αίτημά σας - Vetly Pro"
+    subject = "Λάβαμε το αίτημά σας - Vetly"
     return subject, _vet_email("Λάβαμε το αίτημά σας", body)
 
 
